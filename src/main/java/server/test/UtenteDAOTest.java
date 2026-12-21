@@ -14,6 +14,10 @@ import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Classe di test per {@link UtenteDAO}.
+ * @author Atzori Lorenzo
+ */
 public class UtenteDAOTest {
     Connection conn;
     UtenteDAO utenteDAO;
@@ -36,6 +40,10 @@ public class UtenteDAOTest {
         }
     }
 
+    /**
+     * Test di {@code inserisciUtente(Utente utente)}.
+     * @author Atzori Lorenzo
+     */
     @Test
     void inserisciUtente() {
         Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
@@ -49,5 +57,21 @@ public class UtenteDAOTest {
 
         Utente u4 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
         assertEquals(-1, utenteDAO.inserisciUtente(u4));
+    }
+
+    /**
+     * Test di {@code getUtente (String email, String password_hash)}.
+     * @author Atzori Lorenzo
+     */
+    @Test
+    void getUtente() {
+        Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
+        assertEquals(1, utenteDAO.inserisciUtente(u1));
+
+        Utente u1_search = utenteDAO.getUtente("lore@mail.com", "Password123!");
+        assertEquals("Lorenzo", u1_search.getNome());
+        assertEquals("Atzori", u1_search.getCognome());
+        assertEquals("lore@mail.com", u1_search.getEmail());
+        assertEquals(Ruolo.Giocatore, u1_search.getRuolo());
     }
 }
