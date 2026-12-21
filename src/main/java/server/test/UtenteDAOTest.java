@@ -1,0 +1,53 @@
+package server.test;
+
+import common.Ruolo;
+import common.pojo.Utente;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import server.dao.UtenteDAO;
+import server.dbconnection.SQLiteDBConnection;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class UtenteDAOTest {
+    Connection conn;
+    UtenteDAO utenteDAO;
+    String testDbPath = "\\src\\main\\java\\server\\test\\connectedGamesPlatformDBtest.db";
+
+    @BeforeEach
+    void setUp() {
+        SQLiteDBConnection.resetInstance();
+        conn = SQLiteDBConnection.getInstance(testDbPath).getConnection();
+        utenteDAO = new UtenteDAO(conn);
+    }
+
+    @AfterEach
+    void tearDown() {
+        try (Statement st = conn.createStatement()) {
+            st.execute("DELETE FROM Utente");
+            st.execute("DELETE FROM sqlite_sequence");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Test
+    void inserisciUtente() {
+        Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
+        assertEquals(1, utenteDAO.inserisciUtente(u1));
+
+        Utente u2 = new Utente("Nicolo", "Atzori", "Password123!", "nico@mail.com", Ruolo.AmministratoreLocale);
+        assertEquals(2, utenteDAO.inserisciUtente(u2));
+
+        Utente u3 = new Utente("Giovanni", "Cuppone", "Password123!", "gio@mail.com", Ruolo.AmministratorePiattaforma);
+        assertEquals(3, utenteDAO.inserisciUtente(u3));
+
+        Utente u4 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
+        assertEquals(-1, utenteDAO.inserisciUtente(u4));
+    }
+}
