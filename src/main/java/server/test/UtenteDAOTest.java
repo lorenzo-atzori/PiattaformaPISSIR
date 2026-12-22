@@ -12,8 +12,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Classe di test per {@link UtenteDAO}.
@@ -65,7 +64,7 @@ public class UtenteDAOTest {
      * @author Atzori Lorenzo
      */
     @Test
-    void getUtente() {
+    void getUtenteTest() {
         Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
         assertEquals(1, utenteDAO.putUtente(u1));
 
@@ -78,8 +77,12 @@ public class UtenteDAOTest {
         assertNull(utenteDAO.getUtente("nico@mail.com", "Password123!"));
     }
 
+    /**
+     * Test di {@code getUtenteByEmail (String email)}.
+     * @author Atzori Lorenzo
+     */
     @Test
-    void getUtenteByEmail() {
+    void getUtenteByEmailTest() {
         Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
         assertEquals(1, utenteDAO.putUtente(u1));
 
@@ -91,5 +94,20 @@ public class UtenteDAOTest {
         assertEquals(Ruolo.Giocatore, u1_search.getRuolo());
 
         assertNull(utenteDAO.getUtenteByEmail("nico@mail.com"));
+    }
+
+    /**
+     * Test di {@code deleteUtente (int id_utente)}.
+     * @author Atzori Lorenzo
+     */
+    @Test
+    void deleteUtenteTest() {
+        Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
+        assertEquals(1, utenteDAO.putUtente(u1));
+
+        Utente u1_search = utenteDAO.getUtenteByEmail("lore@mail.com");
+
+        assertTrue(utenteDAO.deleteUtente(1));
+        assertFalse(utenteDAO.deleteUtente(1));
     }
 }

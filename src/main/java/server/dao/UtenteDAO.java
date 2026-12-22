@@ -129,5 +129,21 @@ public class UtenteDAO {
         return null;
     }
 
+    /**
+     * Permette di eliminare un {@link Utente} inserendo il suo {@code id_utente}.
+     * @param id_utente dell'{@link Utente} da eliminare.
+     * @return {@code true} se l'esito è positivo, {@code false} altrimenti.
+     */
+    public boolean deleteUtente (int id_utente) {
+        boolean esito = true;
+        String query = "DELETE FROM Utente WHERE id_utente = ?";
 
+        try (PreparedStatement st = conn.prepareStatement(query)) {
+            st.setInt(1, id_utente);
+            return st.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
