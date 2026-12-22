@@ -13,6 +13,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Classe di test per {@link UtenteDAO}.
@@ -41,22 +42,22 @@ public class UtenteDAOTest {
     }
 
     /**
-     * Test di {@code inserisciUtente(Utente utente)}.
+     * Test di {@code putUtente(Utente utente)}.
      * @author Atzori Lorenzo
      */
     @Test
-    void inserisciUtente() {
+    void putUtenteTest() {
         Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
-        assertEquals(1, utenteDAO.inserisciUtente(u1));
+        assertEquals(1, utenteDAO.putUtente(u1));
 
         Utente u2 = new Utente("Nicolo", "Atzori", "Password123!", "nico@mail.com", Ruolo.AmministratoreLocale);
-        assertEquals(2, utenteDAO.inserisciUtente(u2));
+        assertEquals(2, utenteDAO.putUtente(u2));
 
         Utente u3 = new Utente("Giovanni", "Cuppone", "Password123!", "gio@mail.com", Ruolo.AmministratorePiattaforma);
-        assertEquals(3, utenteDAO.inserisciUtente(u3));
+        assertEquals(3, utenteDAO.putUtente(u3));
 
         Utente u4 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
-        assertEquals(-1, utenteDAO.inserisciUtente(u4));
+        assertEquals(-1, utenteDAO.putUtente(u4));
     }
 
     /**
@@ -66,12 +67,29 @@ public class UtenteDAOTest {
     @Test
     void getUtente() {
         Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
-        assertEquals(1, utenteDAO.inserisciUtente(u1));
+        assertEquals(1, utenteDAO.putUtente(u1));
 
         Utente u1_search = utenteDAO.getUtente("lore@mail.com", "Password123!");
         assertEquals("Lorenzo", u1_search.getNome());
         assertEquals("Atzori", u1_search.getCognome());
         assertEquals("lore@mail.com", u1_search.getEmail());
         assertEquals(Ruolo.Giocatore, u1_search.getRuolo());
+
+        assertNull(utenteDAO.getUtente("nico@mail.com", "Password123!"));
+    }
+
+    @Test
+    void getUtenteByEmail() {
+        Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.Giocatore);
+        assertEquals(1, utenteDAO.putUtente(u1));
+
+        Utente u1_search = utenteDAO.getUtenteByEmail("lore@mail.com");
+
+        assertEquals("Lorenzo", u1_search.getNome());
+        assertEquals("Atzori", u1_search.getCognome());
+        assertEquals("lore@mail.com", u1_search.getEmail());
+        assertEquals(Ruolo.Giocatore, u1_search.getRuolo());
+
+        assertNull(utenteDAO.getUtenteByEmail("nico@mail.com"));
     }
 }

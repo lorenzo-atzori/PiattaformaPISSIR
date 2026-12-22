@@ -24,7 +24,7 @@ public class UtenteDAO {
      * @return Identificatore dell'{@link Utente} se l'operazione ha successo, -1 altrimenti.
      * @author Lorenzo Atzori
      */
-    public int inserisciUtente(Utente utente) {
+    public int putUtente(Utente utente) {
         String query = "INSERT INTO Utente (nome, cognome, email, password_hash, id_ruolo) VALUES (?, ?, ?, ?, ?)";
         try (PreparedStatement st = conn.prepareStatement(query)) {
             st.setString(1, utente.getNome());
@@ -98,4 +98,36 @@ public class UtenteDAO {
         }
         return null;
     }
+
+    /**
+     * Permette di ottenere un {@link Utente} dalla sua {@code email}.
+     * @param email dell'{@link Utente} di interesse.
+     * @return {@link Utente} di interesse se presente, {@code null} altrimenti.
+     */
+    public Utente getUtenteByEmail (String email) {
+        Utente u = null;
+        String query = "SELECT id_utente, nome, cognome, email, id_ruolo FROM Utente WHERE email = ?";
+        try (PreparedStatement st = conn.prepareStatement(query)) {
+            st.setString(1, email);
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    u = new Utente(
+                            rs.getInt("id_utente"),
+                            rs.getString("nome"),
+                            rs.getString("cognome"),
+                            "",
+                            rs.getString("email"),
+                            getRuoloFromID(rs.getInt("id_ruolo"))
+                    );
+                    return u;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            u = null;
+        }
+        return null;
+    }
+
+
 }
