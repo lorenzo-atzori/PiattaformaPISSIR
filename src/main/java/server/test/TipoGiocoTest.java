@@ -54,4 +54,19 @@ public class TipoGiocoTest {
         assertEquals(2, tipoGiocoDAO.putTipoGioco(tg2));
         assertEquals(-1, tipoGiocoDAO.putTipoGioco(tg2));
     }
+
+    /**
+     * Funzione di test per {@code getTipiGioco()}.
+     * @author Lorenzo Atzori
+     */
+    @Test
+    void getTipiGiocoTest(){
+        TipoGioco tg1 = new TipoGioco("Freccette", "Tirare freccette ad un tabellone.");
+        tipoGiocoDAO.putTipoGioco(tg1);
+        assertEquals(1, tipoGiocoDAO.getTipiGioco().size());
+
+        TipoGioco tg2 = new TipoGioco("Air-hockey", "Tirare un dischetto su un tavolo.");
+        tipoGiocoDAO.putTipoGioco(tg2);
+        assertEquals(2, tipoGiocoDAO.getTipiGioco().size());
+    }
 }
