@@ -69,4 +69,43 @@ public class LocaleDAO {
         }
         return locali;
     }
+
+    /**
+     * Metodo di filtro per {@link Locale}.
+     * <p>
+     *     Permette di filtrare sui parametri; non è necessario inserire l'intera parola,
+     *     la query ricerca utilizzando il {@code LIKE}.
+     *     Per esempio, se cerchiamo un locale di Milano, è sufficiente inserire "M" per vederlo
+     *     apparire nei risultati.
+     * </p>
+     * @param nome nome del {@link Locale}.
+     * @param citta città del {@link Locale}.
+     * @param indirizzo indirizzo del {@link Locale}.
+     * @return {@link ArrayList} di {@link Locale} che corrispondono ai parametri.
+     * @author Lorenzo Atzori
+     */
+    public ArrayList<Locale> filterLocali (String nome, String citta, String indirizzo) {
+        ArrayList<Locale> locali = new ArrayList<>();
+        String query = "SELECT * FROM Locale WHERE nome LIKE ? AND citta LIKE ? AND indirizzo LIKE ?";
+        try (PreparedStatement st = conn.prepareStatement(query)) {
+            st.setString(1, "%" + nome + "%");
+            st.setString(2, "%" + citta + "%");
+            st.setString(3, "%" + indirizzo + "%");
+            try (ResultSet rs = st.executeQuery()) {
+                while(rs.next()) {
+                    Locale l = new Locale(
+                        rs.getInt("id_locale"),
+                        rs.getString("nome"),
+                        rs.getString("citta"),
+                        rs.getString("indirizzo"),
+                        rs.getInt("id_proprietario")
+                    );
+                    locali.add(l);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return locali;
+    }
 }
