@@ -14,8 +14,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Classe di test per {@link LocaleDAO}.
@@ -100,5 +99,32 @@ public class LocaleDAOTest {
         assertEquals(1, localeDAO.filterLocali("Bar", "Do", "Via de").size());
         assertEquals(2, localeDAO.filterLocali("", "", "").size());
         assertEquals(0, localeDAO.filterLocali("5", "", "").size());
+    }
+
+    /**
+     * Funzione di test per {@code deleteLocale(int id_locale)}.
+     * @author Lorenzo Atzori
+     */
+    @Test
+    void deleteLocaleTest(){
+        Utente u1 = new Utente("Lorenzo", "Atzori", "Password123!", "lore@mail.com", Ruolo.AmministratoreLocale);
+        assertEquals(1, utenteDAO.putUtente(u1));
+
+        Utente u2 = new Utente("Nicolo", "Atzori", "Password123!", "nico@mail.com", Ruolo.AmministratoreLocale);
+        assertEquals(2, utenteDAO.putUtente(u2));
+
+        Locale l1 = new Locale ("Bar Lorenzo", "Domodossola", "Via dei Giochi, 22",1);
+        assertEquals(1, localeDAO.putLocale(l1));
+
+        Locale l2 = new Locale ("Bar Nicolo", "Verbania", "Via delle freccette, 37",2);
+        assertEquals(2, localeDAO.putLocale(l2));
+
+        assertTrue(localeDAO.deleteLocale(1));
+        assertEquals(1, localeDAO.getLocali().size());
+
+        assertFalse(localeDAO.deleteLocale(1));
+
+        assertTrue(localeDAO.deleteLocale(2));
+        assertEquals(0, localeDAO.getLocali().size());
     }
 }

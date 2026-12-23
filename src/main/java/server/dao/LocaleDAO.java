@@ -108,4 +108,23 @@ public class LocaleDAO {
         }
         return locali;
     }
+
+    /**
+     * Permette di eliminare un {@link Locale} inserendo il suo {@code id_locale}.
+     * @param id_locale del {@link Locale} da eliminare.
+     * @return {@code true} se l'esito è positivo, {@code false} altrimenti.
+     * @author Lorenzo Atzori
+     */
+    public boolean deleteLocale(int id_locale) {
+        boolean esito = true;
+        String query = "DELETE FROM Locale WHERE id_locale = ?";
+
+        try (PreparedStatement st = conn.prepareStatement(query)) {
+            st.setInt(1, id_locale);
+            return st.executeUpdate() > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

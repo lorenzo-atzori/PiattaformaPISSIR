@@ -133,6 +133,7 @@ public class UtenteDAO {
      * Permette di eliminare un {@link Utente} inserendo il suo {@code id_utente}.
      * @param id_utente dell'{@link Utente} da eliminare.
      * @return {@code true} se l'esito è positivo, {@code false} altrimenti.
+     * @author Lorenzo Atzori
      */
     public boolean deleteUtente (int id_utente) {
         boolean esito = true;
